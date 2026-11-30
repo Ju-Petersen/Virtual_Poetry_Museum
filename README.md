@@ -67,12 +67,17 @@ uv sync --group dev
 
 ## Execução local
 
+Execute os comandos na raiz do projeto:
+
 ```bash
+## Localização do path para que src/app.py execute corretamente
+$env:PYTHONPATH = (Get-Location).Path
 uv run streamlit run src/app.py
 ```
 
-O `app.py` abre a galeria inicial. As demais telas são carregadas como páginas
-independentes pelo menu de navegação do Streamlit, a partir de `src/pages/`.
+O `app.py` abre a galeria inicial. As telas em `src/pages/` são carregadas pelo
+menu do Streamlit; não execute esses arquivos diretamente, pois os imports
+`src.*` dependem da raiz do projeto no caminho de importação.
 
 ## Banco de dados
 

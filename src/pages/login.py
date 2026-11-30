@@ -22,7 +22,6 @@ with tab_login:
                 if found and found.password_hash == hash_password(password):
                     st.session_state["user_id"] = found.id
                     st.success("Login realizado com sucesso.")
-                    st.rerun()
                 else:
                     st.error("Credenciais inválidas.")
             finally:
