@@ -36,7 +36,20 @@ Além disso, o sistema inclui:
 │   ├── app.py
 │   ├── config.py
 │   ├── database.py
-│   └── models.py
+│   ├── models.py
+│   ├── page_helpers.py
+│   └── pages/
+│       ├── account.py
+│       ├── authors.py
+│       ├── history.py
+│       ├── login.py
+│       ├── my_poems.py
+│       ├── my_texts.py
+│       ├── poems.py
+│       ├── publish.py
+│       ├── reports.py
+│       ├── tags.py
+│       └── users.py
 ├── tests/
 │   └── test_smoke.py
 ├── .gitignore
@@ -54,9 +67,17 @@ uv sync --group dev
 
 ## Execução local
 
+Execute os comandos na raiz do projeto:
+
 ```bash
+## Localização do path para que src/app.py execute corretamente
+$env:PYTHONPATH = (Get-Location).Path
 uv run streamlit run src/app.py
 ```
+
+O `app.py` abre a galeria inicial. As telas em `src/pages/` são carregadas pelo
+menu do Streamlit; não execute esses arquivos diretamente, pois os imports
+`src.*` dependem da raiz do projeto no caminho de importação.
 
 ## Banco de dados
 
