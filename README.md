@@ -72,7 +72,7 @@ Execute os comandos na raiz do projeto:
 ```bash
 ## Localização do path para que src/app.py execute corretamente
 $env:PYTHONPATH = (Get-Location).Path
-uv run streamlit run src/app.py
+uv run streamlit run src/Inicio.py
 ```
 
 O `app.py` abre a galeria inicial. As telas em `src/pages/` são carregadas pelo

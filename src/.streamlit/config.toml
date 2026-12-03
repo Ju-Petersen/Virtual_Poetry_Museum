@@ -1,0 +1,17 @@
+# estilizações para o site
+
+[theme]
+
+base = #f0c495
+primaryColor = #2e1104
+backgroundColor = #f0c495
+secondarybackgroundColor = 
+textColor = 
+linkColor = 
+font = 
+fontFaces = 
+baseFontSize = 
+baseFontWeight = 
+baseRadius = 
+buttonRadius = 
+showWidgetBorder = true

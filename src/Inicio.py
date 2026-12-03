@@ -6,7 +6,7 @@ from src.database import SessionLocal
 from src.models import Author, Poem, Tag
 from src.page_helpers import initialize_app
 
-st.set_page_config(page_title="Museu Virtual de Poesia", page_icon="📜", layout="wide")
+st.set_page_config(page_title="Museum e Acervo Virtual de Poesia", page_icon="📜", layout="wide")
 initialize_app()
 
 st.title("Galeria")
@@ -38,16 +38,16 @@ try:
             with cols[index % 3]:
                 st.markdown(
                     f"""
-                    <div style="padding: 1rem; border-radius: 12px; background: {'#f2f0ff' if index % 2 == 0 else '#ecfbff'}; border: 1px solid #d9d9d9; min-height: 220px;">
+                    <div style="padding: 1rem; border-radius: 12px; background: {"#808080" if index % 2 == 0 else "#FF0000"}; border: 1px solid #d9d9d9; min-height: 220px;">
                         <h4>{poem.title}</h4>
                         <p><strong>{poem.author.name}</strong></p>
                         <p>{poem.body[:180].replace(chr(10), ' ')}</p>
-                    </div>
+                    </div> <br>
                     """,
                     unsafe_allow_html=True,
                 )
                 if st.button(f"Ler: {poem.title}", key=f"gallery_{poem.id}"):
                     st.session_state["selected_poem_id"] = poem.id
-                    st.switch_page("pages/poems.py")
+                    st.switch_page("pages/poemas.py")
 finally:
     session.close()
